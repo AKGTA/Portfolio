@@ -10,7 +10,7 @@ class PortfolioDatabaseService {
     this.client = createClient(supabaseUrl, supabaseAnonKey)
   }
 
-  // Method 1: Fetch Projects
+  // Fetch Projects
   async getProjects() {
     const { data, error } = await this.client
       .from('projects')
@@ -23,7 +23,7 @@ class PortfolioDatabaseService {
     return data
   }
 
-  // Method 2: Fetch Skills (Easy to add later!)
+  // Fetch Skills (Easy to add later!)
   async getSkills() {
     const { data, error } = await this.client
       .from('skills')

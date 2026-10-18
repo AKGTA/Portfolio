@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import './style/Header.css';
 
@@ -28,9 +29,15 @@ function Header() {
 
       {/* Desktop Menu */}
       <ul className={`navbar-links ${isMenuOpen ? 'mobile-open' : ''}`}>
-        <li><a href="#about" onClick={() => setIsMenuOpen(false)}>About</a></li>
-        <li><a href="#projects" onClick={() => setIsMenuOpen(false)}>Projects</a></li>
-        <li><a href="#contact" onClick={() => setIsMenuOpen(false)}>Contact</a></li>
+        <li>
+          <Link to="/" onClick={() => setIsMenuOpen(false)}>About</Link>
+        </li>
+        <li>
+          <Link to="/projects" onClick={() => setIsMenuOpen(false)}>Projects</Link>
+        </li>
+        <li>
+          <Link to="/contact" onClick={() => setIsMenuOpen(false)}>Contact</Link>
+        </li>
       </ul>
 
       {/* Mobile Hamburger Button - Reacts to clicks */}

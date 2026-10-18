@@ -21,3 +21,19 @@
   color: #0f172a;
   margin-bottom: 30px;
 }
+
+.page-fade-in {
+  animation: pageSwitchEffect 0.4s ease-out forwards;
+  flex: 1; /* Instructs this area to expand and soak up all available empty space */
+}
+
+@keyframes pageSwitchEffect {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

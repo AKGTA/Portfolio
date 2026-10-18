@@ -14,22 +14,19 @@ function CopyField({ label, value }) {
     }
   };
 
+  // Change this wrapper in your CopyField component:
   return (
-    <p>
+    <div className="contact-row">
       <span className="contact-label">{label}</span>
-      <button
-        type="button"
-        className="copy-btn"
-        onClick={handleCopy}
-        title="Click to copy"
-      >
+      <button type="button" className="copy-btn" onClick={handleCopy} title="Click to copy">
         <span className="copy-value">{value}</span>
         <span className="copy-status" aria-live="polite">
           {copied ? "Copied!" : ""}
         </span>
       </button>
-    </p>
+    </div>
   );
+
 }
 
 function Contact({ name, email, phone }) {

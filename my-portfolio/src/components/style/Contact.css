@@ -1,66 +1,101 @@
+/* Center the card container perfectly on the full page */
 .contact-section {
-  width: 100%;
-  max-width: 28rem;
-  margin: 0 auto;
-  padding: clamp(0.75rem, 3vw, 1.5rem);
-  border: 1px solid #e2e2e2;
-  border-radius: 0.75rem;
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-.contact-section:hover {
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
-  transform: translateY(-2px);
-}
-
-.contact-name {
-  margin: 0 0 0.75rem;
-  font-size: clamp(1.1rem, 4vw, 1.5rem);
-}
-
-.contact-section p {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
-  margin: 0.5rem 0;
-  word-break: break-word;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  padding: 2rem;
+  background-color: #fafafa; /* Subtle background to make the card pop */
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
+/* A clean, structured card container that keeps content aligned */
+.contact-card {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  padding: 2.5rem 2rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  box-sizing: border-box;
+}
+
+/* Left-aligned title with improved spacing */
+.contact-name {
+  font-size: 2.2rem;
+  color: #1a1a1a;
+  margin-top: 0;
+  margin-bottom: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-align: left;
+}
+
+/* Group rows cleanly and align text to the left */
+.contact-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Aligns labels to the left */
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  width: 100%;
+}
+
+.contact-row:last-child {
+  margin-bottom: 0;
+}
+
+/* Crisp, left-aligned labels */
 .contact-label {
   font-size: 0.75rem;
   text-transform: uppercase;
-  opacity: 0.6;
+  letter-spacing: 0.06em;
+  color: #868e96;
+  font-weight: 700;
 }
 
+/* Full width interactive button */
 .copy-btn {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.5rem;
-  padding: 0;
-  border: none;
-  background: none;
-  font: inherit;
-  color: inherit;
-  text-align: left;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 1rem 1.25rem;
+  background-color: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 10px;
   cursor: pointer;
-  -webkit-touch-callout: none;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
 }
 
+.copy-btn:hover {
+  background-color: #f1f3f5;
+  border-color: #ced4da;
+}
+
+/* Explicitly left-align the content inside the button */
+.copy-value {
+  font-size: 1.05rem;
+  color: #212529;
+  font-weight: 500;
+  text-align: left;
+}
+
+/* Smooth status message badge */
 .copy-status {
-  display: inline-block;
-  font-size: 0.75rem;
-  color: #2e7d32;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #0ca678;
+  background-color: #ebfbee;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
 }
 
-/* Wider screens: label and value side by side */
-@media (min-width: 600px) {
-  .contact-section p {
-    flex-direction: row;
-    align-items: baseline;
-    gap: 1rem;
-  }
-
-  .contact-label {
-    min-width: 4rem;
-  }
+.copy-status:not(:empty) {
+  opacity: 1;
 }

@@ -3,7 +3,7 @@
   width: 100%;
   border-top: 1px solid #eee;
   padding: 30px 40px;
-  margin-top: 100px;
+  margin-top: auto; /* Dynamically pushes the footer to the very bottom */
   background-color: #fff;
   box-sizing: border-box;
 }
