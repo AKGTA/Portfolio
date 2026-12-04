@@ -5,6 +5,21 @@ import './style/ProjectCard.css';
 function ProjectSearch({ projects }) {
   const [query, setQuery] = useState('');
   const [activeTags, setActiveTags] = useState([]);
+  const [starredTitles, setStarredTitles] = useState(() => {
+    const saved = localStorage.getItem('starred-projects');
+    return saved ? JSON.parse(saved) : [];
+  });
+
+  const toggleStar = (title) => {
+    setStarredTitles(prev => {
+      const next = prev.includes(title)
+        ? prev.filter(t => t !== title)
+        : [...prev, title];
+      localStorage.setItem('starred-projects', JSON.stringify(next));
+      return next;
+    });
+  };
+
 
   // Every unique tag across all projects, for the filter bar
   const allTags = useMemo(
@@ -28,9 +43,11 @@ function ProjectSearch({ projects }) {
         p.title.toLowerCase().includes(q) ||
         p.description.toLowerCase().includes(q) ||
         p.tags.some(t => t.toLowerCase().includes(q));
-      return tagMatch && textMatch;
-    });
-  }, [projects, query, activeTags]);
+        return tagMatch && textMatch;
+    })
+    .sort((a, b) => Number(starredTitles.includes(b.title)) - Number(starredTitles.includes(a.title)));
+  }, [projects, query, activeTags, starredTitles]);
+
 
   return (
     <div>
@@ -64,7 +81,15 @@ function ProjectSearch({ projects }) {
 
       <div className="projects-grid">
         {results.map(p => (
-          <ProjectCard key={p.id} {...p} activeTags={activeTags} onTagClick={toggleTag} />
+          <ProjectCard
+            key={p.id}
+            {...p}
+            activeTags={activeTags}
+            onTagClick={toggleTag}
+            isStarred={starredTitles.includes(p.title)}
+            onToggleStar={() => toggleStar(p.title)}
+          />
+
         ))}
         {results.length === 0 && <p>No projects match.</p>}
       </div>

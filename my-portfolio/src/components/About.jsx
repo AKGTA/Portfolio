@@ -27,8 +27,6 @@ function BioSentence({ bioText }) {
   );
 }
 
-
-
 function About() {
 
 

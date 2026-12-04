@@ -1,24 +1,25 @@
 import { useState } from 'react';
 import './style/ProjectCard.css';
 
-function ProjectCard({ title, description, tags = [], githubLink, liveLink, activeTags = [], onTagClick }) {
-  // Local state to keep track of a user "Liking" or starring a project on your site
-  const [isStarred, setIsStarred] = useState(false);
-
+function ProjectCard({ title, description, tags = [], githubLink, liveLink, activeTags = [], onTagClick, isStarred, onToggleStar }) {
   return (
     <div className={`project-card ${isStarred ? 'starred' : ''}`}>
       
       {/* Top action bar on the card */}
       <div className="card-header">
-        <span className="folder-icon">📁</span>
+        <img src="https://cdn-icons-png.magnific.com/256/18030/18030829.png?semt=ais_white_label" alt="Folder icon" className="folder-icon" />
         <button
-        className="star-button"
-        onClick={() => setIsStarred(prev => !prev)}
-        aria-pressed={isStarred}
-        aria-label={isStarred ? 'Unstar project' : 'Star project'}
-      >
-          {isStarred ? '⭐' : '☆'}
+          type="button"
+          className={`star-button ${isStarred ? 'active' : ''}`}
+          onClick={onToggleStar}
+          aria-pressed={isStarred}
+          aria-label={isStarred ? 'Unstar project' : 'Star project'}
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill={isStarred ? '#fbbf24' : 'none'} stroke={isStarred ? '#fbbf24' : 'currentColor'} strokeWidth="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
         </button>
+
       </div>
 
       {/* Main content body */}
