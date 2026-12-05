@@ -12,35 +12,25 @@
 }
 
 /* Back to a completely standard left-aligned text paragraph */
-.automated-sentence {
-  line-height: 2.6;
-  font-size: 1.1rem;
-  color: #666;
-  text-align: left;
-}
-
-/* Normal inline blocks with perfect standard spacing */
-.word-boundary {
-  display: inline-block;
-  white-space: pre;
-  margin-right: 0.28rem; /* This is your normal space between words */
-  transition: transform 0.2s ease-in-out;
-  transform-origin: center center;
-}
-
 .interactive-word {
   display: inline-block;
   position: relative;
-  transition: color 0.15s ease, font-weight 0.15s ease;
+  transition: color 0.3s ease, font-weight 0.3s ease,
+              transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
   cursor: default;
 }
 
-/* Hidden width reservation engine */
+.word-boundary:hover .interactive-word {
+  color: #000;
+  font-weight: 700;
+  font-family: 'Space Grotesk', sans-serif;
+  transform: translateY(-3px);
+}
 .interactive-word::after {
-  content: attr(data-text);
   content: attr(data-text) / "";
-  font-weight: 800;
-  text-transform: uppercase;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  text-transform: none; /* was uppercase */
   height: 0;
   visibility: hidden;
   overflow: hidden;
@@ -51,23 +41,43 @@
 
 
 /* A. The hovered word scales up from its center */
+.word-boundary {
+  display: inline-block;
+  white-space: pre;
+  margin-right: 0.28rem;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-origin: center bottom;
+}
+
+/* hovered word: scale up and lift */
 .word-boundary:hover {
-  transform: scale(1.1);
+  transform: scale(1.15);
 }
 
-.word-boundary:hover .interactive-word {
-  text-transform: uppercase;
-  color: #000000;
-  font-weight: 800;
-  font-family: 'Space Grotesk', sans-serif;
-}
-
-/* B. PUSH THE RIGHT NEIGHBOR: Moves the immediate next word to the right */
+/* right neighbors */
 .word-boundary:hover + .word-boundary {
-  transform: translateX(6px);
+  transform: translateX(8px);
+}
+.word-boundary:hover + .word-boundary + .word-boundary {
+  transform: translateX(3px);
+}
+
+/* left neighbors */
+.word-boundary:has(+ .word-boundary:hover) {
+  transform: translateX(-8px);
+}
+.word-boundary:has(+ .word-boundary + .word-boundary:hover) {
+  transform: translateX(-3px);
 }
 
 /* C. PUSH THE LEFT NEIGHBOR: Moves the immediate previous word to the left */
-.automated-sentence:has(.word-boundary:hover) .word-boundary:has(+ .word-boundary:hover) {
-  transform: translateX(-6px);
+.automated-sentence {
+  line-height: 1.9;
+  font-size: 1.1rem;
+  color: #666;
+  text-align: left;
+}
+
+.automated-sentence p {
+  margin: 0 0 1.5rem;
 }
