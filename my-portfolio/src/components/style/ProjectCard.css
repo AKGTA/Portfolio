@@ -171,11 +171,6 @@
   display: block;
   border-radius: 8px;
 }
-
-.card-media iframe {
-  pointer-events: none;
-}
-
 /* Phones have no hover, so always show the image there */
 @media (hover: none) {
   .card-media {

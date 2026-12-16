@@ -38,7 +38,7 @@ function ProjectCard({ title, description, tags = [], githubLink, liveLink, imag
             {hovered && videoUrl && (
               videoUrl.includes('youtube.com/embed')
                 ? <iframe
-                    src={`${videoUrl}?autoplay=1&mute=1&controls=0&loop=1&playlist=${videoUrl.split('/embed/')[1]}&modestbranding=1&rel=0&disablekb=1&playsinline=1`}
+                    src={`${videoUrl}?autoplay=1&mute=1`}
                     title={title}
                     allow="autoplay; encrypted-media"
                     referrerPolicy="strict-origin-when-cross-origin"
