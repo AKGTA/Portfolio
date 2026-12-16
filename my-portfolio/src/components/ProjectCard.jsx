@@ -1,9 +1,16 @@
 import { useState } from 'react';
 import './style/ProjectCard.css';
 
-function ProjectCard({ title, description, tags = [], githubLink, liveLink, activeTags = [], onTagClick, isStarred, onToggleStar }) {
+function ProjectCard({ title, description, tags = [], githubLink, liveLink, imageUrl, videoUrl, activeTags = [], onTagClick, isStarred, onToggleStar }) {
+  const [hovered, setHovered] = useState(false);
+  // const videoSrc = videoUrl ? `${videoUrl}${videoUrl.includes('?') ? '&' : '?'}autoplay=1&mute=1` : null;
+
   return (
-    <div className={`project-card ${isStarred ? 'starred' : ''}`}>
+    <div
+      className={`project-card ${isStarred ? 'starred' : ''}`}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
       
       {/* Top action bar on the card */}
       <div className="card-header">
@@ -25,6 +32,24 @@ function ProjectCard({ title, description, tags = [], githubLink, liveLink, acti
       {/* Main content body */}
       <div className="card-body">
         <h3 className="card-title">{title}</h3>
+
+        {(imageUrl || videoUrl) && (
+          <div className={`card-media ${hovered ? 'open' : ''}`}>
+            {imageUrl && <img src={imageUrl} alt={`${title} screenshot`} />}
+            {hovered && videoUrl && (
+              videoUrl.includes('youtube.com/embed')
+                ? <iframe
+                    src={`${videoUrl}?autoplay=1&mute=1`}
+                    title={title}
+                    allow="autoplay; encrypted-media"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                  />
+                : <video src={videoUrl} autoPlay muted loop playsInline />
+            )}
+          </div>
+        )}
+
         <p className="card-description">{description}</p>
       </div>
 
